@@ -1,10 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
+import { listFiles } from "./demo.js";
+import SavedFiles from "./SavedFiles.jsx";
 import "./App.css";
 
 function App() {
 const [title, setTitle] = useState("");
 const [file, setFile] = useState(null);
+const [saved, setSaved] = useState([]);
+
+const loadSaved = () => listFiles().then(setSaved);
+useEffect(() => { loadSaved(); }, []);
 
 const handleFileChange = (e) => {
 const selectedFile = e.target.files[0];
@@ -30,6 +36,7 @@ try {
     formData
   );
 
+  await loadSaved();
   alert(result.data.message);
   console.log(result.data);
 } catch (error) {
@@ -47,6 +54,7 @@ return (
       <input type="text" className="form-control" placeholder="Enter PDF Title" onChange={(e) => setTitle(e.target.value)} required />
       <input type="file" className="submit-div" accept="application/pdf" onChange={handleFileChange} />
       <button onClick={handleUpload} className="Upload" > 🚀 Upload PDF </button>
+      <SavedFiles files={saved} onChange={loadSaved} />
   </div>
 );
 }

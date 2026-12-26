@@ -277,3 +277,36 @@ body{
         font-size:2rem;
     }
 }
+
+/* Saved files */
+.saved{
+    list-style:none;
+    max-height:180px;
+    overflow-y:auto;
+    display:grid;
+    gap:8px;
+}
+
+.saved li{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:4px 16px;
+    border-radius:12px;
+    background:rgba(0,0,0,.45);
+}
+
+.saved button{
+    min-height:44px;
+    border:0;
+    background:none;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    overflow-wrap:anywhere;
+    text-align:left;
+}
+
+.saved button:hover{
+    text-decoration:underline;
+}
